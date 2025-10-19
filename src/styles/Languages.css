@@ -1,0 +1,62 @@
+/* ============================================
+   LANGUAGE TOGGLE BUTTON
+   ============================================ */
+
+   .language-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2937;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .language-toggle:hover {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    color: #ffffff;
+    border-color: #7c3aed;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+  }
+  
+  .language-toggle:active {
+    transform: translateY(-1px);
+  }
+  
+  .language-toggle i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+  }
+  
+  .language-toggle:hover i {
+    transform: rotate(180deg);
+  }
+  
+  /* ============================================
+     RTL SUPPORT
+     ============================================ */
+  
+  [dir="rtl"] .language-toggle {
+    flex-direction: row-reverse;
+  }
+  
+  /* ============================================
+     BASIC PAGE DIRECTION STYLES
+     ============================================ */
+  
+  html[dir="rtl"], body[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+  }
+  
+  html[dir="ltr"], body[dir="ltr"] {
+    direction: ltr;
+    text-align: left;
+  }
+  

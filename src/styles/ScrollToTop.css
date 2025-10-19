@@ -1,0 +1,236 @@
+/* ===================================
+   SCROLL TO TOP BUTTON - Coffee Theme
+   =================================== */
+
+   :root {
+    --coffee-primary: #6f4e37;
+    --coffee-secondary: #a67c52;
+    --coffee-light: #d4a574;
+    --coffee-dark: #3e2723;
+    --cream: #f5e6d3;
+    --espresso: #2c1810;
+  }
+  
+  .scroll-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, var(--coffee-primary), var(--coffee-secondary));
+    border: 3px solid var(--cream);
+    border-radius: 50%;
+    color: var(--cream);
+    font-size: 1.75rem;
+    cursor: pointer;
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(44, 24, 16, 0.4);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    animation: slideInUp 0.5s ease, floatAnimation 3s ease-in-out infinite;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  /* Slide In Animation */
+  @keyframes slideInUp {
+    from {
+      transform: translateY(100px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  /* Floating Animation */
+  @keyframes floatAnimation {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  
+  /* Ripple Effect */
+  .scroll-top-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: var(--cream);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
+    opacity: 0;
+  }
+  
+  .scroll-top-btn:hover::before {
+    width: 120%;
+    height: 120%;
+    opacity: 0.2;
+  }
+  
+  /* Rotating Border Effect */
+  .scroll-top-btn::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: var(--coffee-light);
+    border-right-color: var(--coffee-light);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: rotateBorder 2s linear infinite;
+  }
+  
+  @keyframes rotateBorder {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  .scroll-top-btn:hover::after {
+    opacity: 1;
+  }
+  
+  /* Icon Styling */
+  .scroll-top-btn i {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  }
+  
+  /* Hover Effects */
+  .scroll-top-btn:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 30px rgba(212, 165, 116, 0.5);
+    background: linear-gradient(135deg, var(--coffee-secondary), var(--coffee-light));
+    border-color: var(--coffee-light);
+  }
+  
+  .scroll-top-btn:hover i {
+    transform: translateY(-3px);
+    animation: arrowBounce 0.6s ease infinite;
+  }
+  
+  @keyframes arrowBounce {
+    0%, 100% {
+      transform: translateY(-3px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  
+  /* Active/Click Effect */
+  .scroll-top-btn:active {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(212, 165, 116, 0.4);
+  }
+  
+  /* Pulse Animation on Appearance */
+  @keyframes pulseScale {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+  
+  .scroll-top-btn {
+    animation: slideInUp 0.5s ease, floatAnimation 3s ease-in-out infinite 0.5s, pulseScale 1.5s ease-in-out 3;
+  }
+  
+  /* Coffee Steam Effect */
+  .scroll-top-btn::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(to top, var(--cream), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: steam 2s ease-in-out infinite;
+  }
+  
+  @keyframes steam {
+    0% {
+      transform: translateX(-50%) translateY(0);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translateX(-50%) translateY(-10px);
+      opacity: 0.3;
+    }
+    100% {
+      transform: translateX(-50%) translateY(-20px);
+      opacity: 0;
+    }
+  }
+  
+  .scroll-top-btn:hover::before {
+    opacity: 0.8;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .scroll-top-btn {
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+      bottom: 20px;
+      right: 20px;
+      border-width: 2px;
+    }
+  
+    .scroll-top-btn:hover {
+      transform: translateY(-3px) scale(1.08);
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .scroll-top-btn {
+      width: 45px;
+      height: 45px;
+      font-size: 1.35rem;
+      bottom: 15px;
+      right: 15px;
+    }
+  }
+  
+  /* Accessibility - Focus States */
+  .scroll-top-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(212, 165, 116, 0.4), 0 6px 20px rgba(44, 24, 16, 0.4);
+  }
+  
+  .scroll-top-btn:focus:not(:focus-visible) {
+    box-shadow: 0 6px 20px rgba(44, 24, 16, 0.4);
+  }
+  
+  /* Dark Mode Support (Optional) */
+  @media (prefers-color-scheme: dark) {
+    .scroll-top-btn {
+      background: linear-gradient(135deg, var(--espresso), var(--coffee-dark));
+      border-color: var(--coffee-light);
+    }
+  
+    .scroll-top-btn:hover {
+      background: linear-gradient(135deg, var(--coffee-dark), var(--coffee-primary));
+    }
+  }
